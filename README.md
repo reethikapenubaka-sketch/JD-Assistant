@@ -29,7 +29,7 @@ JD-Assistant/
 ├── backend/
 │   ├── main.py
 │   ├── requirements.txt
-│   └── .env
+│   └── .env (create locally; do not upload)
 │
 ├── frontend/
 │   ├── src/
@@ -40,7 +40,8 @@ JD-Assistant/
 │   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
-│   └── vite.config.js
+│   ├── vite.config.js
+│   └── eslint.config.js
 │
 ├── .gitignore
 └── README.md
@@ -48,12 +49,30 @@ JD-Assistant/
 
 ## How to Run
 
+### Prerequisites
+
+- Python installed
+- Node.js and npm installed
+- Google Gemini API key
+
 ### 1. Backend Setup
 
 Open a terminal and navigate to the backend folder:
 
 ```bash
 cd backend
+```
+
+Create and activate a virtual environment (recommended):
+
+```bash
+python -m venv venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
 Install the required Python packages:
@@ -74,17 +93,17 @@ Start the FastAPI server:
 python -m uvicorn main:app --reload
 ```
 
-Backend runs at:
+Backend URL:
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
 
 API documentation:
 
-`http://127.0.0.1:8000/docs`
+http://127.0.0.1:8000/docs
 
 ### 2. Frontend Setup
 
-Open another terminal and navigate to the frontend folder:
+Open a second terminal and navigate to the frontend folder:
 
 ```bash
 cd frontend
@@ -102,9 +121,17 @@ Start the React development server:
 npm run dev
 ```
 
-Open the frontend in your browser:
+Open the application in your browser:
 
-`http://localhost:5173`
+http://localhost:5173
+
+## How to Use
+
+1. Open the JD Assistant application.
+2. Paste a job description into the Job Description section.
+3. Enter a question and click **Ask Question**.
+4. View the AI-generated answer with relevant line references.
+5. Click **Generate Interview Questions** to generate technical, behavioral, and role-specific questions.
 
 ## Future Improvements
 
@@ -116,4 +143,12 @@ Open the frontend in your browser:
 
 ## AI Tool Usage
 
-Google Gemini API is used to generate answers and interview preparation questions based on the provided
+Google Gemini API is used to generate answers and interview preparation questions based on the provided job description.
+
+The application instructs the AI to use the supplied job description as its source and respond with "Not stated in this posting." when requested information is unavailable.
+
+## Security
+
+- API keys are stored in a local `.env` file.
+- The `.env` file is excluded from GitHub using `.gitignore`.
+- Never share or upload your actual API key.
